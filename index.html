@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>To-Do List</title>
+</head>
+
+<body>
+    <main class="container">
+        <section class="app-card" aria-label="Lista de tarefas">
+            <header class="app-header">
+                <div>
+                    <span class="eyebrow">Organize seu dia</span>
+                    <h1>To-Do List</h1>
+                </div>
+                <span class="task-counter" id="taskCounter">0 tasks</span>
+            </header>
+
+            <nav class="tabs" aria-label="Navegacao das tarefas">
+                <button class="tab-button active" type="button" data-tab="add">Adicionar</button>
+                <button class="tab-button" type="button" data-tab="tasks">Tasks</button>
+            </nav>
+
+            <section class="tab-panel active" id="addPanel">
+                <div class="input-container">
+                    <label for="task">Nova tarefa</label>
+                    <input type="text" id="task" value="" placeholder="Add a new task...">
+                </div>
+
+                <div class="input-container">
+                    <label for="priority">Prioridade</label>
+                    <select id="priority">
+                        <option value="normal">Normal</option>
+                        <option value="importante">Importante</option>
+                        <option value="urgente">Urgente</option>
+                    </select>
+                </div>
+
+                <button class="add-button" id="add" type="button">Add task</button>
+            </section>
+
+            <section class="tab-panel" id="tasksPanel">
+                <ul id="taskList" aria-live="polite"></ul>
+                <p class="empty-message" id="emptyMessage">Nenhuma tarefa adicionada ainda.</p>
+            </section>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
