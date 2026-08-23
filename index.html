@@ -1,55 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>To-Do List</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lista de tarefas moderna, responsiva e bilíngue." />
+  <meta name="theme-color" content="#eee7ff" />
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script type="module" src="./assets/js/main.js"></script>
+  <title>Todo — Lista de tarefas</title>
 </head>
 
 <body>
-    <main class="container">
-        <section class="app-card" aria-label="Lista de tarefas">
-            <header class="app-header">
-                <div>
-                    <span class="eyebrow">Organize seu dia</span>
-                    <h1>To-Do List</h1>
-                </div>
-                <span class="task-counter" id="taskCounter">0 tasks</span>
-            </header>
+  <main class="aplicativo">
+    <section class="todo" aria-labelledby="titulo-aplicativo">
+      <header class="cabecalho">
+        <div>
+          <a class="marca-app" href="./" aria-label="Taski — página inicial">
+            <img src="./assets/images/logo-taski.svg" alt="Taski" />
+          </a>
+          <p class="data" id="data-atual"></p>
+          <h1 id="titulo-aplicativo" data-texto="titulo">Minhas tarefas</h1>
+        </div>
+        <button class="botao-idioma" id="botao-idioma" type="button" aria-label="Change language">EN</button>
+      </header>
 
-            <nav class="tabs" aria-label="Navegacao das tarefas">
-                <button class="tab-button active" type="button" data-tab="add">Adicionar</button>
-                <button class="tab-button" type="button" data-tab="tasks">Tasks</button>
-            </nav>
+      <form class="formulario" id="formulario-tarefa">
+        <label class="somente-leitor" for="nova-tarefa" data-texto="rotuloTarefa">Nova tarefa</label>
+        <div class="campo-tarefa">
+          <input id="nova-tarefa" type="text" maxlength="100" autocomplete="off" data-placeholder="placeholder"
+            required />
+          <select id="prioridade" data-aria="rotuloPrioridade">
+            <option value="normal" data-texto="normal">Normal</option>
+            <option value="importante" data-texto="importante">Importante</option>
+            <option value="urgente" data-texto="urgente">Urgente</option>
+          </select>
+          <button class="botao-adicionar" type="submit" data-aria="adicionar" title="Adicionar">+</button>
+        </div>
+        <p class="dica" data-texto="dica">Pressione Enter para adicionar</p>
+      </form>
 
-            <section class="tab-panel active" id="addPanel">
-                <div class="input-container">
-                    <label for="task">Nova tarefa</label>
-                    <input type="text" id="task" value="" placeholder="Add a new task...">
-                </div>
+      <div class="resumo">
+        <p><strong id="quantidade-pendentes">0</strong> <span data-texto="pendentes">pendentes</span></p>
+        <div class="barra-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span
+            id="progresso"></span></div>
+        <p><strong id="porcentagem">0%</strong></p>
+      </div>
 
-                <div class="input-container">
-                    <label for="priority">Prioridade</label>
-                    <select id="priority">
-                        <option value="normal">Normal</option>
-                        <option value="importante">Importante</option>
-                        <option value="urgente">Urgente</option>
-                    </select>
-                </div>
+      <nav class="filtros" aria-label="Filtros">
+        <button class="filtro ativo" type="button" data-filtro="todas" data-texto="todas">Todas</button>
+        <button class="filtro" type="button" data-filtro="pendentes" data-texto="filtroPendentes">Pendentes</button>
+        <button class="filtro" type="button" data-filtro="concluidas" data-texto="concluidas">Concluídas</button>
+      </nav>
 
-                <button class="add-button" id="add" type="button">Add task</button>
-            </section>
+      <ul class="lista-tarefas" id="lista-tarefas" aria-live="polite"></ul>
 
-            <section class="tab-panel" id="tasksPanel">
-                <ul id="taskList" aria-live="polite"></ul>
-                <p class="empty-message" id="emptyMessage">Nenhuma tarefa adicionada ainda.</p>
-            </section>
-        </section>
-    </main>
+      <div class="estado-vazio" id="estado-vazio">
+        <span aria-hidden="true">✓</span>
+        <p data-texto="vazio">Nenhuma tarefa por aqui.</p>
+      </div>
 
-    <script src="main.js"></script>
+      <footer class="rodape">
+        <span id="quantidade-total">0 tarefas</span>
+        <button id="limpar-concluidas" type="button" data-texto="limpar">Limpar concluídas</button>
+      </footer>
+    </section>
+  </main>
 </body>
 
 </html>

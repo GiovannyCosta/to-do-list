@@ -1,0 +1,12 @@
+<svg width="152" height="48" viewBox="0 0 152 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titulo">
+  <title id="titulo">Taski</title>
+  <defs>
+    <linearGradient id="gradiente" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF72B6"/><stop offset="0.5" stop-color="#B65CDE"/><stop offset="1" stop-color="#718BFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gradiente)"/>
+  <path d="M15 24.5L21.4 31L34 17.5" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="57" y="32" fill="#27243A" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-1">taski</text>
+  <circle cx="132" cy="14" r="3" fill="#FF72B6"/>
+</svg>
